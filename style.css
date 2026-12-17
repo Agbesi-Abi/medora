@@ -312,3 +312,111 @@ label {
     flex-basis: 100%;
   }
 }
+.roster {
+  background: linear-gradient(110deg, #103e40, #12665b);
+  padding: 22px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+  color: white;
+}
+.rosterHead,
+.cards button div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.rosterHead {
+  font-size: 17px;
+  flex-wrap: wrap;
+}
+.roster small {
+  color: #c2e7df;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+.cards button {
+  display: grid;
+  background: #ffffff0d;
+  color: white;
+  border: 1px solid #ffffff29;
+  text-align: left;
+  justify-content: stretch;
+  padding: 16px;
+}
+.cards button:hover,
+.cards button[aria-pressed="true"] {
+  background: #ffffff20;
+  border-color: #8ef5cf;
+}
+.cards .bar {
+  gap: 4px;
+}
+.bar span {
+  height: 25px;
+  flex: 1;
+  border-radius: 4px;
+  background: #ffffff24;
+}
+.bar .block0 {
+  background: #b4bafd;
+}
+.bar .block1 {
+  background: #ffd18d;
+}
+.bar .block2 {
+  background: #6ce3bd;
+}
+.m0:hover {
+  color: white;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.times {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.times button {
+  background: #edf6f4;
+  padding: 9px 2px;
+  font-size: 13px;
+}
+.times button:disabled {
+  background: #eee;
+  color: #556;
+  text-decoration: line-through;
+  cursor: default;
+}
+.times button[aria-pressed="true"] {
+  background: #096b63;
+  color: white;
+}
+@media (max-width: 880px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .cards button {
+    padding: 10px;
+    gap: 6px;
+  }
+  .bar span {
+    height: 10px;
+  }
+  .roster {
+    padding: 14px;
+  }
+  .cards button div {
+    flex-wrap: wrap;
+  }
+}

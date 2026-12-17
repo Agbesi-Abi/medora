@@ -27,6 +27,9 @@ function App() {
     [busy, B] = state(false),
     [doctor, C] = state(""),
     [filter, F] = state("");
+  const [bookingDay, setDay] = state(today()),
+    [clinician, setClinician] = state(0),
+    [time, setTime] = state("");
   async function refresh() {
     const r = await fetch("/desk");
     set(await r.json());
@@ -37,6 +40,14 @@ function App() {
   if (!data) return <p>{error || "Loading Medora…"}</p>;
   const { patients, visits, doctors, slots } = data;
   const list = visits.filter((v) => v.day === day);
+  const taken = (slot) =>
+    visits.some(
+      (v) =>
+        v.status !== 3 &&
+        v.day === bookingDay &&
+        v.time === slot &&
+        (v.doctor === clinician || v.patient === patient),
+    );
   const name = (id) => patients.find((p) => p.id === id).name;
   const match = (id) =>
     (name(id) + " " + key(id))
@@ -60,6 +71,9 @@ function App() {
   function open(type, id = 0) {
     E("");
     P(id);
+    setDay(day < today() ? today() : day);
+    setClinician(Number(doctor));
+    setTime("");
     M(type);
   }
   async function save(url, body) {
@@ -162,6 +176,66 @@ function App() {
               </button>
             ))}
           </section>
+        )}
+        {!registry && (
+          <div className="roster">
+            <div className="rosterHead">
+              <b>Clinician schedules</b>
+              <small>
+                {new Date(day).toLocaleDateString("en-GB", {
+                  weekday: "short",
+                  day: "numeric",
+                  month: "short",
+                  timeZone: "UTC",
+                })}{" "}
+                · GMT
+              </small>
+            </div>
+            <div className="cards">
+              {doctors.map((doc, i) => {
+                const own = list.filter(
+                  (v) => v.doctor === i && v.status !== 3,
+                );
+                const selected = doctor === String(i);
+                return (
+                  <button
+                    key={doc}
+                    aria-pressed={selected}
+                    onClick={() => {
+                      page(false);
+                      C(selected ? "" : String(i));
+                    }}
+                  >
+                    <div>
+                      <b>{doc}</b>
+                      <small>
+                        {own.filter((v) => v.status === 1).length} waiting
+                      </small>
+                    </div>
+                    <div className="bar" aria-hidden="true">
+                      {slots.map((slot) => {
+                        const visit = own.find((v) => v.time === slot);
+                        return (
+                          <span
+                            key={slot}
+                            title={
+                              slot +
+                              " · " +
+                              (visit ? labels[visit.status] : "Open")
+                            }
+                            className={visit ? "block" + visit.status : ""}
+                          />
+                        );
+                      })}
+                    </div>
+                    <small>
+                      {slots.length - own.length} of {slots.length} slots open
+                    </small>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         )}
         <article>
           <div className="tools">
@@ -303,7 +377,15 @@ function App() {
               <>
                 <label>
                   Patient
-                  <select required name="patient" defaultValue={patient || ""}>
+                  <select
+                    required
+                    name="patient"
+                    value={patient || ""}
+                    onChange={(e) => {
+                      P(+e.target.value);
+                      setTime("");
+                    }}
+                  >
                     <option value="">Choose patient</option>
                     {patients.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -314,7 +396,14 @@ function App() {
                 </label>
                 <label>
                   Clinician
-                  <select name="doctor">
+                  <select
+                    name="doctor"
+                    value={clinician}
+                    onChange={(e) => {
+                      setClinician(+e.target.value);
+                      setTime("");
+                    }}
+                  >
                     {doctors.map((n, i) => (
                       <option key={n} value={i}>
                         {n}
@@ -329,21 +418,39 @@ function App() {
                     name="day"
                     type="date"
                     min={today()}
-                    defaultValue={day < today() ? today() : day}
+                    value={bookingDay}
+                    onChange={(e) => {
+                      setDay(e.target.value);
+                      setTime("");
+                    }}
                   />
                 </label>
-                <label>
-                  Time (GMT)
-                  <select name="time">
-                    {slots.map((s) => (
-                      <option key={s}>{s}</option>
+                <fieldset>
+                  <legend>Choose a time · GMT</legend>
+                  <div className="times">
+                    {slots.map((slot) => (
+                      <button
+                        type="button"
+                        key={slot}
+                        disabled={taken(slot)}
+                        aria-pressed={time === slot}
+                        onClick={() => setTime(slot)}
+                      >
+                        {slot}
+                      </button>
                     ))}
-                  </select>
-                </label>
+                  </div>
+                  <input type="hidden" name="time" value={time} />
+                </fieldset>
               </>
             )}
             {error && <p role="alert">{error}</p>}
-            <button className="primary" disabled={busy}>
+            <button
+              className="primary"
+              disabled={
+                busy || (modal === "Book appointment" && (!time || taken(time)))
+              }
+            >
               {modal}
             </button>
           </form>
