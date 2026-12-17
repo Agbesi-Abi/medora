@@ -1,0 +1,314 @@
+@font-face {
+  font-family: Manrope;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2");
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    14px Manrope,
+    sans-serif;
+  color: #142e3b;
+  background: #f3f7f7;
+}
+header,
+strong,
+nav,
+button,
+.heading,
+.tools,
+.person,
+.actions,
+i,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+.heading {
+  justify-content: space-between;
+}
+header {
+  background: white;
+  padding: 18px 5%;
+  border-bottom: 1px solid #dfeaea;
+}
+strong {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+svg {
+  width: 19px;
+}
+i {
+  background: #ddf4f0;
+  color: #086d65;
+  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  font-style: normal;
+  font-weight: 800;
+  flex: none;
+}
+strong i,
+.primary {
+  background: #096b63;
+  color: white;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  min-width: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  padding: 11px 15px;
+  font-weight: 700;
+  color: #11655f;
+  border-radius: 11px;
+  justify-content: center;
+}
+.primary {
+  background: #096b63;
+  color: white;
+  padding: 14px 20px;
+}
+button:hover,
+.on {
+  background: #dcf2ee;
+  color: #09453f;
+}
+button:disabled {
+  opacity: 0.6;
+}
+main {
+  width: min(1190px, 92%);
+  margin: 42px auto;
+}
+small,
+p {
+  color: #637783;
+}
+small {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+}
+h1 {
+  font-size: 37px;
+  letter-spacing: -1.6px;
+  margin: 5px 0;
+}
+section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+article,
+.metric,
+dialog {
+  background: white;
+  border: 1px solid #e0e9ea;
+  border-radius: 19px;
+  box-shadow: 0 4px 12px #123b4604;
+}
+.metric {
+  justify-content: flex-start;
+  padding: 22px;
+  text-align: left;
+  color: #526c79;
+  font-size: 13px;
+  gap: 15px;
+}
+.metric b {
+  display: block;
+  font-size: 27px;
+  color: #143040;
+}
+.m0 {
+  background: #114945;
+  color: white;
+}
+.m0 b {
+  color: white;
+}
+.m0 i {
+  background: #29605e;
+  color: #90f4ce;
+}
+.m0:hover {
+  background: #206661;
+}
+.m1 i,
+.s0 {
+  color: #3c52ad;
+  background: #ebefff;
+}
+.m2 i,
+.s1 {
+  background: #fff1d6;
+  color: #895300;
+}
+.s2 {
+  background: #d9f6eb;
+  color: #126953;
+}
+.tools {
+  padding: 22px;
+  flex-wrap: wrap;
+}
+input,
+select {
+  padding: 12px;
+  border: 1px solid #dae4e7;
+  border-radius: 10px;
+  background: white;
+}
+input[type="search"] {
+  flex: 1;
+  min-width: 160px;
+}
+.row {
+  padding: 15px 24px;
+  border-top: 1px solid #ecf1f2;
+  flex-wrap: wrap;
+}
+.row > b {
+  width: 8%;
+  font-size: 16px;
+}
+.person {
+  flex: 1;
+  min-width: 160px;
+  overflow-wrap: anywhere;
+}
+.person i {
+  border-radius: 100%;
+  font-size: 12px;
+}
+.person small {
+  margin-top: 3px;
+}
+.row span {
+  width: 21%;
+}
+em {
+  font-style: normal;
+  font-weight: 650;
+  border-radius: 26px;
+  padding: 6px 13px;
+  font-size: 12px;
+}
+.actions {
+  width: 21%;
+  justify-content: end;
+  gap: 0;
+}
+.actions button {
+  padding: 9px;
+}
+.actions button:last-child:not(:first-child) {
+  color: #895054;
+}
+p {
+  padding: 12px;
+}
+dialog {
+  width: min(94%, 430px);
+  padding: 25px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #12323980;
+}
+form,
+label {
+  display: grid;
+  gap: 12px;
+}
+label {
+  gap: 6px;
+}
+[role="alert"] {
+  color: #963218;
+}
+@media (max-width: 920px) {
+  section {
+    grid-template-columns: 1fr 1fr;
+  }
+  .row span,
+  .actions {
+    width: auto;
+  }
+  .tools {
+    padding: 12px;
+  }
+  .row {
+    padding: 14px;
+  }
+  .row > b {
+    width: auto;
+  }
+}
+@media (max-width: 680px) {
+  header,
+  .heading {
+    flex-wrap: wrap;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  header {
+    padding-bottom: 8px;
+  }
+  main {
+    margin: 24px auto;
+  }
+  h1 {
+    font-size: 29px;
+  }
+  .metric {
+    padding: 13px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .metric i {
+    width: 30px;
+    height: 32px;
+  }
+  section {
+    gap: 8px;
+  }
+  .row span {
+    width: 100%;
+  }
+  .actions {
+    margin-left: auto;
+  }
+  .person {
+    min-width: 120px;
+  }
+  header small {
+    font-size: 10px;
+  }
+  .tools select {
+    flex: auto;
+  }
+  .tools input[type="search"] {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}

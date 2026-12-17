@@ -1,0 +1,17 @@
+{
+  "name": "medora",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs",
+    "build": "esbuild app.jsx --bundle --minify --outfile=public/app.js --loader:.woff2=dataurl"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
